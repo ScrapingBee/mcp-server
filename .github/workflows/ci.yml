@@ -13,8 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        # Oldest and newest supported (requires-python >= 3.10).
-        python-version: ["3.10", "3.13"]
+        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
@@ -26,6 +25,7 @@ jobs:
       - name: Unit tests
         run: pytest -q tests
       - name: Validate manifests
+        if: matrix.python-version == '3.15'
         run: |
           curl -fsSL -o /tmp/server.schema.json https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json
           curl -fsSL -o /tmp/glama.schema.json https://glama.ai/mcp/schemas/server.json
