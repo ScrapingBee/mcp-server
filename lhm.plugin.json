@@ -1297,7 +1297,7 @@
           "fulfillment_type": {
             "default": "",
             "type": "string",
-            "description": "The fulfillment type to use for the search (in_store)."
+            "description": "The fulfillment type to use for the search\n(in_store, which requires store_id, or delivery, which requires\ndelivery_zip)."
           },
           "light_request": {
             "default": true,
